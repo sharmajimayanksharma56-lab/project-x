@@ -9,11 +9,12 @@ import DeviceControlPanel from '@/screens/admin/DeviceControlPanel';
 
 interface Props {
   userEmail: string;
+  userId: string;
   onSignOut: () => void;
   onSwitchRole: () => void;
 }
 
-export default function AdminDashboard({ userEmail, onSignOut, onSwitchRole }: Props) {
+export default function AdminDashboard({ userEmail, userId, onSignOut, onSwitchRole }: Props) {
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [showPairing, setShowPairing] = useState(false);
@@ -30,13 +31,10 @@ export default function AdminDashboard({ userEmail, onSignOut, onSwitchRole }: P
   }, []);
 
   const loadDevices = async () => {
-    setLoading(true);
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user) return;
     const { data } = await supabase
       .from('devices')
       .select('*')
-      .eq('admin_user_id', userData.user.id)
+      .eq('admin_user_id', userId)
       .order('created_at', { ascending: false });
     setDevices((data as Device[]) ?? []);
     setLoading(false);

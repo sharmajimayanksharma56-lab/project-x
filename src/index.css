@@ -45,14 +45,16 @@ input[type='range']::-webkit-slider-thumb {
   }
   .x-btn {
     @apply px-4 py-2.5 rounded-lg font-semibold tracking-wider uppercase text-sm
-      border border-cyan-500/40 text-cyan-300
+      border border-cyan-500/40 text-cyan-300 bg-cyan-500/5
       hover:bg-cyan-500/10 hover:border-cyan-400 hover:text-cyan-200
-      active:scale-95 transition-all duration-150
+      active:scale-95 active:bg-cyan-400/25 active:border-cyan-300 active:text-cyan-100
+      transition-all duration-150
       disabled:opacity-40 disabled:pointer-events-none;
   }
   .x-btn-primary {
     @apply bg-cyan-500/90 text-navy-950 border-cyan-400
-      hover:bg-cyan-400 hover:shadow-cyan-glow-sm;
+      hover:bg-cyan-400 hover:shadow-cyan-glow-sm
+      active:bg-cyan-300 active:border-cyan-200;
   }
   .x-btn-danger {
     @apply border-rose-500/50 text-rose-300 hover:bg-rose-500/10 hover:border-rose-400 hover:text-rose-200;

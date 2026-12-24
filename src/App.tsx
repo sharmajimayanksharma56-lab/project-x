@@ -12,23 +12,17 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('role');
   const [role, setRole] = useState<'admin' | 'client'>('admin');
   const [session, setSession] = useState<{ userId: string; email: string } | null>(null);
-  const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) {
-      setBooting(false);
-      return;
-    }
+    if (!isSupabaseConfigured) return;
 
     supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
         setSession({ userId: data.session.user.id, email: data.session.user.email ?? '' });
         setScreen('role');
       }
-      setBooting(false);
     }).catch((err: unknown) => {
-      setBooting(false);
       setBootError(err instanceof Error ? err.message : 'Could not reach the backend.');
     });
 
@@ -48,14 +42,6 @@ export default function App() {
     await supabase.auth.signOut();
     setScreen('role');
   };
-
-  if (booting) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-16 h-16 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
-      </div>
-    );
-  }
 
   if (bootError) {
     return (
@@ -113,6 +99,7 @@ export default function App() {
     return (
       <AdminDashboard
         userEmail={session.email}
+        userId={session.userId}
         onSignOut={handleSignOut}
         onSwitchRole={() => {
           setScreen('role');
@@ -123,6 +110,7 @@ export default function App() {
 
   return (
     <ClientDashboard
+      userId={session.userId}
       onSignOut={handleSignOut}
       onSwitchRole={() => {
         setScreen('role');

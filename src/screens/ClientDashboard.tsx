@@ -10,11 +10,12 @@ import { useDeviceReporting } from '@/screens/client/CommandListener';
 import PairingDeepLink from '@/screens/client/PairingDeepLink';
 
 interface Props {
+  userId: string;
   onSignOut: () => void;
   onSwitchRole: () => void;
 }
 
-export default function ClientDashboard({ onSignOut, onSwitchRole }: Props) {
+export default function ClientDashboard({ userId, onSignOut, onSwitchRole }: Props) {
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
@@ -24,17 +25,14 @@ export default function ClientDashboard({ onSignOut, onSwitchRole }: Props) {
   const [sharing, setSharing] = useState(isScreenShareActive());
 
   const loadDevices = useCallback(async () => {
-    setLoading(true);
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user) return;
     const { data } = await supabase
       .from('devices')
       .select('*')
-      .eq('client_user_id', userData.user.id)
+      .eq('client_user_id', userId)
       .order('created_at', { ascending: false });
     setDevices((data as Device[]) ?? []);
     setLoading(false);
-  }, []);
+  }, [userId]);
 
   useEffect(() => { loadDevices(); }, [loadDevices]);
 
@@ -81,13 +79,11 @@ export default function ClientDashboard({ onSignOut, onSwitchRole }: Props) {
     setDeepLinkCode(null);
     window.location.hash = '';
     if (status === 'approved' && info) {
-      const { data: userData } = await supabase.auth.getUser();
-      if (!userData.user) return;
       const ua = navigator.userAgent;
       const androidMatch = ua.match(/Android\s+([\d.]+)/);
       const { error: insertError } = await supabase.from('devices').insert({
         admin_user_id: info.adminUserId,
-        client_user_id: userData.user.id,
+        client_user_id: userId,
         device_name: ua.includes('Android') ? `Android ${androidMatch?.[1] ?? ''}`.trim() : 'Browser Client',
         android_version: androidMatch ? `Android ${androidMatch[1]}` : null,
         admin_name: info.adminName,

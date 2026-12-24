@@ -126,13 +126,20 @@ export default function AuthScreen({ role, onBack, onAuthenticated }: Props) {
               </div>
             )}
 
-            <button type="submit" disabled={busy} className="x-btn x-btn-primary w-full flex items-center justify-center gap-2">
-              {busy && <Loader2 className="w-4 h-4 animate-spin" />}
-              {mode === 'signin' ? 'Sign in' : 'Create account'}
+            <button
+              type="submit"
+              disabled={busy}
+              aria-busy={busy}
+              className="x-btn x-btn-primary w-full flex items-center justify-center gap-2"
+            >
+              {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+              {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : 'Create account'}
             </button>
           </form>
 
           <button
+            type="button"
+            disabled={busy}
             onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(null); }}
             className="w-full mt-4 text-sm text-cyan-500 hover:text-cyan-300 transition-colors"
           >

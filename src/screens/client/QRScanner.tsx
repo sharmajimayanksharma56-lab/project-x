@@ -17,27 +17,37 @@ export default function QRScanner({ onScan, onClose }: Props) {
   useEffect(() => {
     const scanner = new Html5Qrcode(REGION_ID, { verbose: false });
     scannerRef.current = scanner;
+    let cancelled = false;
 
-    scanner
-      .start(
-        { facingMode: 'environment' },
-        { fps: 10, qrbox: { width: 240, height: 240 } },
-        (decodedText) => {
-          onScan(decodedText);
-        },
-        () => { /* per-frame miss; ignore */ }
-      )
+    navigator.mediaDevices
+      .getUserMedia({ video: { facingMode: 'environment' } })
+      .then((stream) => {
+        if (cancelled) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        // Permission is granted, so html5-qrcode's own camera open will not
+        // prompt again. Release the probe first so only one stream is live.
+        stream.getTracks().forEach((t) => t.stop());
+        return scanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 240, height: 240 } },
+          (decodedText) => { if (!cancelled) onScan(decodedText); },
+          () => { /* per-frame miss; ignore */ }
+        );
+      })
       .catch((err: unknown) => {
+        if (cancelled) return;
         setError(
-          err instanceof Error && /permission/i.test(err.message)
+          err instanceof Error && /permission|denied|notallowed/i.test(err.message)
             ? 'Camera permission was denied. Enable it in your browser settings, or use the manual code.'
             : 'Could not start the camera on this device.'
         );
         setStarting(false);
       });
-    setStarting(false);
 
     return () => {
+      cancelled = true;
       const s = scannerRef.current;
       if (s) {
         s.stop().then(() => s.clear()).catch(() => {});
