@@ -46,7 +46,7 @@ export interface Device {
   created_at: string;
 }
 
-export type CommandStatus = 'pending' | 'done' | 'failed' | 'unsupported';
+export type CommandStatus = 'pending' | 'done' | 'failed' | 'unsupported' | 'timed_out';
 
 export interface DeviceCommand {
   id: string;
