@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-navy-950 text-cyan-50 font-rajdhani antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(14, 116, 144, 0.15), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 11, 20, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.35);
+  border-radius: 3px;
+}
+
+input[type='range'] {
+  @apply appearance-none h-2 rounded-full bg-navy-700 outline-none;
+}
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-5 h-5 rounded-full bg-cyan-400 cursor-pointer shadow-cyan-glow-sm;
+}
+
+@layer components {
+  .x-panel {
+    @apply bg-navy-850/80 border border-cyan-500/25 rounded-xl backdrop-blur-sm;
+  }
+  .x-panel-glow {
+    @apply border-cyan-400/60 shadow-cyan-glow;
+  }
+  .x-btn {
+    @apply px-4 py-2.5 rounded-lg font-semibold tracking-wider uppercase text-sm
+      border border-cyan-500/40 text-cyan-300
+      hover:bg-cyan-500/10 hover:border-cyan-400 hover:text-cyan-200
+      active:scale-95 transition-all duration-150
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .x-btn-primary {
+    @apply bg-cyan-500/90 text-navy-950 border-cyan-400
+      hover:bg-cyan-400 hover:shadow-cyan-glow-sm;
+  }
+  .x-btn-danger {
+    @apply border-rose-500/50 text-rose-300 hover:bg-rose-500/10 hover:border-rose-400 hover:text-rose-200;
+  }
+  .x-input {
+    @apply w-full bg-navy-900/80 border border-cyan-500/30 rounded-lg px-4 py-2.5
+      text-cyan-100 placeholder-cyan-700/70 outline-none
+      focus:border-cyan-400 focus:shadow-cyan-glow-sm transition-all;
+  }
+  .x-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-cyan-500;
+  }
+  .x-stat-value {
+    @apply font-orbitron text-2xl font-semibold text-cyan-300;
+  }
+}
